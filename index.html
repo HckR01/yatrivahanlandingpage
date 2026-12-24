@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YatriVahan (ଯାତ୍ରୀ ବାହାନ) — Book Rides Across Odisha</title>
+  <meta
+    name="description"
+    content="Book local and outstation cab rides across Odisha with YatriVahan. Download the Android app on Google Play or book directly on the Web App at yatribahan.in."
+  />
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+
+  <!-- Fonts: Plus Jakarta Sans + Noto Sans Oriya -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Noto Sans Oriya', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            yatri: {
+              red: '#F72B25',
+              redDark: '#D61F1A',
+              maroon: '#6E1110',
+              saffron: '#FF6B2B',
+              cream: '#FFF9F6',
+              surface: '#F6EFEA',
+              ink: '#141110',
+              muted: '#5C524E',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    @keyframes shimmer {
+      0% { transform: translateX(-120%) skewX(-18deg); }
+      60%, 100% { transform: translateX(220%) skewX(-18deg); }
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(247, 43, 37, 0.42); }
+      70% { box-shadow: 0 0 0 10px rgba(247, 43, 37, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(247, 43, 37, 0); }
+    }
+    @keyframes subtleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      animation: shimmer 3.2s infinite ease-in-out;
+      pointer-events: none;
+    }
+    .btn-pulse-red {
+      animation: pulseRing 2.4s infinite;
+    }
+    .float-slow {
+      animation: subtleFloat 4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-yatri-cream text-yatri-ink antialiased overflow-x-hidden selection:bg-yatri-red selection:text-white">
+
+  <!-- Compact Mobile-First Header -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+      <a href="#" class="flex items-center gap-2.5 min-w-0">
+        <img
+          src="./assets/logo.png"
+          alt="YatriVahan"
+          class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl object-cover border border-stone-200 shrink-0"
+        />
+        <div class="leading-tight truncate">
+          <span class="block font-extrabold text-base sm:text-lg tracking-tight text-yatri-ink truncate">YatriVahan</span>
+          <span class="block text-[11px] font-bold text-yatri-maroon">ଯାତ୍ରୀ ବାହାନ</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-yatri-muted">
+        <a href="#services" class="hover:text-yatri-red transition">Services</a>
+        <a href="#how-it-works" class="hover:text-yatri-red transition">How it works</a>
+        <a href="#faq" class="hover:text-yatri-red transition">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href="https://yatribahan.in"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold text-yatri-ink bg-stone-100 hover:bg-stone-200 transition"
+        >
+          Web App
+        </a>
+        <a
+          href="https://play.google.com/store/apps/details?id=in.yatrivahan.app&pcampaignid=web_share"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-bold text-white bg-yatri-red hover:bg-yatri-redDark transition"
+        >
+          Play Store
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section: Compact above-the-fold for phones -->
+    <section class="bg-white border-b border-stone-200">
+      <div class="max-w-6xl mx-auto px-3.5 sm:px-6 py-6 sm:py-14 lg:py-18">
+        <div class="grid lg:grid-cols-12 gap-6 lg:gap-12 items-center">
+
+          <!-- Left: Headline + Highlighted Animated Redirect Buttons (Always First on Phone) -->
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-yatri-red/10 text-yatri-maroon text-[11px] sm:text-xs font-bold uppercase tracking-wide mb-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-yatri-red animate-ping"></span>
+              Odisha's Ride &amp; Cab Service
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-yatri-ink leading-[1.14]">
+              Reliable rides across Odisha, booked in seconds.
+            </h1>
+
+            <p class="mt-2.5 sm:mt-4 text-sm sm:text-lg text-yatri-muted max-w-xl leading-relaxed">
+              Book city cabs, airport &amp; station pickups, or outstation trips with <strong class="text-yatri-ink">YatriVahan (ଯାତ୍ରୀ ବାହାନ)</strong>.
+              Use the Web App right away or install our Android app.
+            </p>
+
+            <!-- Highlighted Primary Redirect Buttons (Main Goal) -->
+            <div class="mt-5 sm:mt-7 p-3 sm:p-5 rounded-2xl bg-yatri-surface border-2 border-yatri-red/25 shadow-sm">
+              <p class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-yatri-maroon mb-2.5 flex items-center gap-1.5">
+                <span class="inline-block w-2 h-2 rounded-full bg-yatri-red"></span>
+                Book your ride now
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5">
+                <!-- Google Play Store Button -->
+                <a
+                  href="https://play.google.com/store/apps/details?id=in.yatrivahan.app&pcampaignid=web_share"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group btn-shimmer min-h-[52px] inline-flex items-center justify-between gap-3 px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl bg-yatri-ink hover:bg-yatri-maroon text-white transition-all duration-200 active:scale-[0.98] sm:hover:-translate-y-0.5 shadow-md"
+                >
+                  <span class="flex items-center gap-3">
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7 shrink-0 text-yatri-saffron" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.517.224-.995.61-1.335zm1.425-.863l11.21 6.47-2.828 2.828L5.035.951zm12.502 7.216l2.976 1.718c1.116.644 1.116 2.256 0 2.9l-2.976 1.718-3.136-3.168 3.136-3.168zM5.035 23.049l8.382-8.298 2.828 2.828-11.21 6.47z"/>
+                    </svg>
+                    <span class="text-left leading-tight">
+                      <span class="block text-[10px] uppercase tracking-wider text-stone-300">Get it on</span>
+                      <span class="block text-sm sm:text-base font-extrabold">Google Play</span>
+                    </span>
+                  </span>
+                  <span class="text-base sm:text-lg font-bold transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+                </a>
+
+                <!-- Web App Button -->
+                <a
+                  href="https://yatribahan.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group btn-shimmer btn-pulse-red min-h-[52px] inline-flex items-center justify-between gap-3 px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl bg-yatri-red hover:bg-yatri-redDark text-white transition-all duration-200 active:scale-[0.98] sm:hover:-translate-y-0.5 shadow-md"
+                >
+                  <span class="flex items-center gap-3">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m-8.5 9h17" />
+                    </svg>
+                    <span class="text-left leading-tight">
+                      <span class="block text-[10px] uppercase tracking-wider text-red-100">No install needed</span>
+                      <span class="block text-sm sm:text-base font-extrabold">Launch Web App</span>
+                    </span>
+                  </span>
+                  <span class="text-base sm:text-lg font-bold transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Compact 3-Column Trust Strip -->
+            <div class="mt-5 sm:mt-7 pt-4 sm:pt-6 border-t border-stone-200 grid grid-cols-3 gap-2 sm:gap-4 max-w-lg text-left">
+              <div>
+                <p class="text-xs sm:text-base font-extrabold text-yatri-ink">City &amp; Outstation</p>
+                <p class="text-[11px] sm:text-xs text-yatri-muted">Local &amp; intercity</p>
+              </div>
+              <div>
+                <p class="text-xs sm:text-base font-extrabold text-yatri-ink">App &amp; Web</p>
+                <p class="text-[11px] sm:text-xs text-yatri-muted">Any phone or PC</p>
+              </div>
+              <div>
+                <p class="text-xs sm:text-base font-extrabold text-yatri-ink">Odisha Focus</p>
+                <p class="text-[11px] sm:text-xs text-yatri-muted">Built for local routes</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Compact Horizontal Card on Phone, Full Card on Desktop -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-yatri-surface border border-stone-200 p-4 sm:p-6 shadow-sm flex flex-row lg:flex-col items-center gap-4 lg:gap-0 text-left lg:text-center">
+              <div class="float-slow w-20 h-20 sm:w-28 sm:h-28 lg:w-56 lg:h-56 rounded-xl sm:rounded-2xl overflow-hidden border-2 border-yatri-maroon/20 shadow-sm shrink-0">
+                <img
+                  src="./assets/logo.png"
+                  alt="YatriVahan Odisha Ride Logo"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <div class="lg:mt-5 min-w-0">
+                <span class="inline-block text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-yatri-red">
+                  ଯାତ୍ରୀ ବାହାନ • Odisha
+                </span>
+                <h2 class="mt-0.5 sm:mt-1 text-base sm:text-xl font-extrabold text-yatri-ink">
+                  Every Trip, Made Simple
+                </h2>
+                <p class="mt-1 sm:mt-2 text-xs sm:text-sm text-yatri-muted leading-relaxed">
+                  Daily commutes in Bhubaneswar &amp; Cuttack or family trips to Puri &amp; Konark—book on one unified platform.
+                </p>
+
+                <div class="hidden sm:flex mt-4 pt-3.5 border-t border-stone-200 flex-wrap items-center lg:justify-center gap-2 text-xs font-semibold text-yatri-maroon">
+                  <span class="px-2.5 py-1 rounded-full bg-white border border-stone-200">City Cabs</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white border border-stone-200">Airport Transfers</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white border border-stone-200">Outstation Odisha</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section: Compact 2-col on small screens -->
+    <section id="services" class="py-9 sm:py-16">
+      <div class="max-w-6xl mx-auto px-3.5 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4 mb-5 sm:mb-8">
+          <div>
+            <h2 class="text-xl sm:text-3xl font-extrabold text-yatri-ink">Where YatriVahan Helps You Go</h2>
+            <p class="mt-1 text-xs sm:text-base text-yatri-muted">
+              Practical ride options for daily commuters, families, and travelers across Odisha.
+            </p>
+          </div>
+          <a
+            href="https://yatribahan.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs sm:text-sm font-bold text-yatri-red hover:text-yatri-maroon transition"
+          >
+            Check availability on yatribahan.in &rarr;
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+          <div class="p-3.5 sm:p-5 rounded-xl bg-white border border-stone-200">
+            <span class="inline-block px-2 py-0.5 rounded bg-yatri-red/10 text-yatri-red text-[10px] sm:text-xs font-bold mb-2">Daily</span>
+            <h3 class="font-bold text-sm sm:text-base text-yatri-ink">City Rides</h3>
+            <p class="mt-1 text-xs sm:text-sm text-yatri-muted leading-snug sm:leading-relaxed">
+              Quick pickups for office, college, markets &amp; hospitals.
+            </p>
+          </div>
+
+          <div class="p-3.5 sm:p-5 rounded-xl bg-white border border-stone-200">
+            <span class="inline-block px-2 py-0.5 rounded bg-yatri-saffron/15 text-yatri-maroon text-[10px] sm:text-xs font-bold mb-2">Transfers</span>
+            <h3 class="font-bold text-sm sm:text-base text-yatri-ink">Airport &amp; Station</h3>
+            <p class="mt-1 text-xs sm:text-sm text-yatri-muted leading-snug sm:leading-relaxed">
+              On-time pickups for Bhubaneswar Airport &amp; rail stations.
+            </p>
+          </div>
+
+          <div class="p-3.5 sm:p-5 rounded-xl bg-white border border-stone-200">
+            <span class="inline-block px-2 py-0.5 rounded bg-stone-100 text-yatri-ink text-[10px] sm:text-xs font-bold mb-2">Intercity</span>
+            <h3 class="font-bold text-sm sm:text-base text-yatri-ink">Outstation Cabs</h3>
+            <p class="mt-1 text-xs sm:text-sm text-yatri-muted leading-snug sm:leading-relaxed">
+              Bhubaneswar, Cuttack, Puri, Rourkela, Berhampur &amp; more.
+            </p>
+          </div>
+
+          <div class="p-3.5 sm:p-5 rounded-xl bg-white border border-stone-200">
+            <span class="inline-block px-2 py-0.5 rounded bg-yatri-maroon/10 text-yatri-maroon text-[10px] sm:text-xs font-bold mb-2">Packages</span>
+            <h3 class="font-bold text-sm sm:text-base text-yatri-ink">Temple &amp; Tours</h3>
+            <p class="mt-1 text-xs sm:text-sm text-yatri-muted leading-snug sm:leading-relaxed">
+              Day trips for Puri, Konark, Chilika &amp; family outings.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-9 sm:py-14 bg-white border-y border-stone-200">
+      <div class="max-w-6xl mx-auto px-3.5 sm:px-6">
+        <h2 class="text-xl sm:text-3xl font-extrabold text-yatri-ink sm:text-center">Book in 3 Simple Steps</h2>
+        <div class="mt-5 sm:mt-8 grid md:grid-cols-3 gap-3 sm:gap-6">
+          <div class="p-4 sm:p-6 rounded-xl bg-yatri-cream border border-stone-200 flex md:block items-start gap-3">
+            <span class="inline-flex w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-yatri-red text-white font-bold text-xs sm:text-sm items-center justify-center shrink-0">1</span>
+            <div class="md:mt-3.5">
+              <h3 class="font-bold text-sm sm:text-lg text-yatri-ink">Open App or Web</h3>
+              <p class="mt-1 text-xs sm:text-sm text-yatri-muted">
+                Install from Google Play or open <strong>yatribahan.in</strong> in any browser.
+              </p>
+            </div>
+          </div>
+          <div class="p-4 sm:p-6 rounded-xl bg-yatri-cream border border-stone-200 flex md:block items-start gap-3">
+            <span class="inline-flex w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-yatri-saffron text-white font-bold text-xs sm:text-sm items-center justify-center shrink-0">2</span>
+            <div class="md:mt-3.5">
+              <h3 class="font-bold text-sm sm:text-lg text-yatri-ink">Enter Pickup &amp; Drop</h3>
+              <p class="mt-1 text-xs sm:text-sm text-yatri-muted">
+                Set your pickup, destination, and ride type for local or outstation travel.
+              </p>
+            </div>
+          </div>
+          <div class="p-4 sm:p-6 rounded-xl bg-yatri-cream border border-stone-200 flex md:block items-start gap-3">
+            <span class="inline-flex w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-yatri-maroon text-white font-bold text-xs sm:text-sm items-center justify-center shrink-0">3</span>
+            <div class="md:mt-3.5">
+              <h3 class="font-bold text-sm sm:text-lg text-yatri-ink">Confirm &amp; Ride</h3>
+              <p class="mt-1 text-xs sm:text-sm text-yatri-muted">
+                Confirm your booking and travel reliably across Odisha.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-9 sm:py-14">
+      <div class="max-w-3xl mx-auto px-3.5 sm:px-6">
+        <h2 class="text-xl sm:text-3xl font-extrabold text-yatri-ink sm:text-center mb-4 sm:mb-7">Frequently Asked Questions</h2>
+
+        <div class="space-y-2.5 sm:space-y-3">
+          <details class="group rounded-xl bg-white border border-stone-200 p-4 sm:p-5" open>
+            <summary class="flex cursor-pointer items-center justify-between gap-2 text-sm sm:text-base font-bold text-yatri-ink list-none">
+              Can I book a ride without downloading the app?
+              <span class="text-yatri-red group-open:rotate-45 transition text-xl leading-none shrink-0">+</span>
+            </summary>
+            <p class="mt-2 text-xs sm:text-sm text-yatri-muted leading-relaxed">
+              Yes. Use the YatriVahan Web App directly at
+              <a href="https://yatribahan.in" target="_blank" rel="noopener noreferrer" class="text-yatri-red font-semibold underline">yatribahan.in</a>
+              from any mobile or desktop browser.
+            </p>
+          </details>
+
+          <details class="group rounded-xl bg-white border border-stone-200 p-4 sm:p-5">
+            <summary class="flex cursor-pointer items-center justify-between gap-2 text-sm sm:text-base font-bold text-yatri-ink list-none">
+              Where can I download the official Android app?
+              <span class="text-yatri-red group-open:rotate-45 transition text-xl leading-none shrink-0">+</span>
+            </summary>
+            <p class="mt-2 text-xs sm:text-sm text-yatri-muted leading-relaxed">
+              Download it from the
+              <a
+                href="https://play.google.com/store/apps/details?id=in.yatrivahan.app&pcampaignid=web_share"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-yatri-red font-semibold underline"
+              >Google Play Store</a>.
+            </p>
+          </details>
+
+          <details class="group rounded-xl bg-white border border-stone-200 p-4 sm:p-5">
+            <summary class="flex cursor-pointer items-center justify-between gap-2 text-sm sm:text-base font-bold text-yatri-ink list-none">
+              Which areas does YatriVahan cover?
+              <span class="text-yatri-red group-open:rotate-45 transition text-xl leading-none shrink-0">+</span>
+            </summary>
+            <p class="mt-2 text-xs sm:text-sm text-yatri-muted leading-relaxed">
+              YatriVahan is built for commuters and travelers across Odisha, supporting local city rides and intercity/outstation trips.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Banner -->
+    <section class="pb-10 sm:pb-14">
+      <div class="max-w-6xl mx-auto px-3.5 sm:px-6">
+        <div class="rounded-2xl bg-yatri-maroon text-white p-6 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+          <div>
+            <h2 class="text-xl sm:text-3xl font-extrabold">Ready to book your next ride?</h2>
+            <p class="mt-1 text-xs sm:text-base text-red-100">
+              Choose the Android app on Google Play or open the web app directly.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 sm:flex gap-2.5 sm:gap-3 w-full md:w-auto">
+            <a
+              href="https://play.google.com/store/apps/details?id=in.yatrivahan.app&pcampaignid=web_share"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-shimmer text-center px-4 sm:px-5 py-3 rounded-xl bg-yatri-red hover:bg-yatri-redDark font-bold text-xs sm:text-sm transition"
+            >
+              Google Play
+            </a>
+            <a
+              href="https://yatribahan.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-center px-4 sm:px-5 py-3 rounded-xl bg-white text-yatri-ink hover:bg-stone-100 font-bold text-xs sm:text-sm transition"
+            >
+              yatribahan.in
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-stone-200 py-5 sm:py-7">
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-yatri-muted">
+      <div class="flex items-center gap-2">
+        <img src="./assets/logo.png" alt="YatriVahan" class="w-5 h-5 sm:w-6 sm:h-6 rounded object-cover" />
+        <span>&copy; <span id="year"></span> YatriVahan (ଯାତ୍ରୀ ବାହାନ).</span>
+      </div>
+      <div class="flex items-center gap-5 font-semibold">
+        <a
+          href="https://play.google.com/store/apps/details?id=in.yatrivahan.app&pcampaignid=web_share"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-yatri-red transition"
+        >
+          Google Play
+        </a>
+        <a
+          href="https://yatribahan.in"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-yatri-red transition"
+        >
+          yatribahan.in
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
